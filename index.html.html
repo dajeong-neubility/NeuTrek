@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NeuTrek — 사족보행 자율주행 로봇</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f6f2;
+    --white: #ffffff;
+    --surface: #f0efe9;
+    --border: #e4e2d8;
+    --text: #1a1a1a;
+    --muted: #888880;
+    --accent: #1a6bff;
+    --accent-bg: #eef3ff;
+    --green: #18a06e;
+    --green-bg: #e8f7f0;
+    --red: #d63030;
+    --red-bg: #fdeaea;
+    --amber: #b07a00;
+    --amber-bg: #fdf4dd;
+    --mono: 'DM Mono', monospace;
+    --sans: 'Noto Sans KR', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15px;
+    line-height: 1.6;
+  }
+
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px 80px; }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--white);
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    padding: 48px 48px 40px;
+    margin: 40px 0 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-deco {
+    position: absolute;
+    right: -40px; top: -40px;
+    width: 260px; height: 260px;
+    background: radial-gradient(circle, #dce9ff 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero-deco2 {
+    position: absolute;
+    right: 80px; bottom: -60px;
+    width: 180px; height: 180px;
+    background: radial-gradient(circle, #d4f5e9 0%, transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent-bg);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(40px, 7vw, 68px);
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+    margin-bottom: 16px;
+    color: var(--text);
+  }
+  .hero h1 em {
+    font-style: normal;
+    color: var(--accent);
+  }
+  .hero-sub {
+    font-size: 15px;
+    color: var(--muted);
+    max-width: 500px;
+    line-height: 1.75;
+    margin-bottom: 28px;
+  }
+  .hero-sub strong { color: var(--text); font-weight: 500; }
+
+  .hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .hero-tag {
+    font-size: 12px;
+    padding: 5px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    color: var(--muted);
+  }
+  .hero-tag.hl { background: var(--accent-bg); border-color: #c5d8ff; color: var(--accent); font-weight: 500; }
+
+  /* ── SECTION HEADER ── */
+  .sec-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 44px 0 18px;
+  }
+  .sec-icon { font-size: 20px; }
+  .sec-title { font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+
+  /* ── SPEC CARDS ── */
+  .spec-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+  }
+  .spec-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 18px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .spec-card:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.06); }
+  .spec-emoji { font-size: 22px; margin-bottom: 10px; }
+  .spec-key { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+  .spec-val { font-size: 22px; font-weight: 700; color: var(--text); letter-spacing: -0.02em; line-height: 1; }
+  .spec-unit { font-size: 12px; font-weight: 400; color: var(--muted); margin-left: 2px; }
+
+  /* ── FEATURE CARDS ── */
+  .feat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 14px;
+  }
+  .feat-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .feat-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.07); }
+  .feat-emoji { font-size: 28px; margin-bottom: 14px; }
+  .feat-title { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+  .feat-desc { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+  /* ── FAQ ── */
+  .faq-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .faq-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: box-shadow 0.2s;
+  }
+  .faq-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.05); }
+  .faq-card.open { border-color: #c5d8ff; }
+
+  .faq-trigger {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 20px 24px;
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    cursor: pointer;
+    text-align: left;
+  }
+  .faq-trigger:hover { background: var(--surface); }
+  .faq-card.open .faq-trigger { background: var(--accent-bg); }
+
+  .faq-emoji { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+  .faq-q { flex: 1; font-size: 14px; font-weight: 600; color: var(--text); line-height: 1.5; }
+  .faq-arrow {
+    width: 24px; height: 24px;
+    background: var(--surface);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 10px;
+    color: var(--muted);
+    transition: transform 0.3s, background 0.2s;
+    margin-top: 1px;
+  }
+  .faq-card.open .faq-arrow { transform: rotate(180deg); background: var(--accent); color: #fff; }
+
+  .faq-body {
+    display: none;
+    padding: 0 24px 22px calc(24px + 18px + 14px);
+    font-size: 13.5px;
+    color: #555;
+    line-height: 1.75;
+  }
+  .faq-body.open { display: block; }
+
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .tag {
+    font-size: 11px; font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 100px;
+  }
+  .tag-ok   { background: var(--green-bg); color: var(--green); }
+  .tag-no   { background: var(--red-bg);   color: var(--red); }
+  .tag-cond { background: var(--amber-bg); color: var(--amber); }
+
+  .faq-body p { margin-bottom: 10px; }
+  .faq-body p:last-child { margin-bottom: 0; }
+  .faq-body strong { color: var(--text); font-weight: 600; }
+
+  .callout {
+    background: var(--accent-bg);
+    border-left: 3px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #3a5aaa;
+    margin-top: 10px;
+  }
+
+  /* ── SENSOR STRIP ── */
+  .sensor-strip {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 28px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    align-items: center;
+    margin-bottom: 0;
+  }
+  .sensor-item { display: flex; align-items: center; gap: 8px; }
+  .sensor-dot {
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .sensor-label { font-size: 13px; color: var(--muted); }
+  .sensor-val { font-size: 13px; font-weight: 600; color: var(--text); margin-left: 4px; }
+
+  /* ── FOOTER ── */
+  footer {
+    margin-top: 56px;
+    padding: 28px 0 0;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .footer-l { font-size: 13px; font-weight: 700; color: var(--text); }
+  .footer-l span { color: var(--accent); }
+  .footer-r { font-size: 12px; color: var(--muted); }
+
+  /* ── ANIM ── */
+  @keyframes up {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .hero       { animation: up 0.45s ease both; }
+  .sensor-strip { animation: up 0.45s 0.05s ease both; }
+  .spec-grid  { animation: up 0.45s 0.07s ease both; }
+  .feat-grid  { animation: up 0.45s 0.12s ease both; }
+  .faq-stack  { animation: up 0.45s 0.17s ease both; }
+
+  @media (max-width: 600px) {
+    .hero { padding: 32px 24px 28px; }
+    .feat-grid { grid-template-columns: 1fr; }
+    .faq-body { padding: 0 16px 18px 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="hero-deco"></div>
+    <div class="hero-deco2"></div>
+    <div class="hero-eyebrow">🤖 뉴빌리티 × 유니트리 · 라이온로보틱스</div>
+    <h1>Neu<em>Trek</em></h1>
+    <p class="hero-sub">사족보행 로봇 하드웨어 위에 <strong>NeuON 자율주행 소프트웨어 플랫폼</strong>을 탑재한 통합 솔루션. 골프장·캠핑장·캠퍼스 등 정돈된 실외 공간에서 완전 자율주행을 지원합니다.</p>
+    <div class="hero-tags">
+      <span class="hero-tag hl">⚡ NeuON SW Platform</span>
+      <span class="hero-tag">Unitree A2</span>
+      <span class="hero-tag">Lion Robotics</span>
+      <span class="hero-tag">Neubie 1.5R3</span>
+      <span class="hero-tag">Orin AGX 32GB</span>
+    </div>
+  </div>
+
+  <!-- SENSOR STRIP -->
+  <div class="sensor-strip" style="margin-bottom: 32px;">
+    <div class="sensor-item"><div class="sensor-dot"></div><span class="sensor-label">RGB Camera</span><span class="sensor-val">5개 (360°)</span></div>
+    <div class="sensor-item"><div class="sensor-dot" style="background:#18a06e"></div><span class="sensor-label">LiDAR</span><span class="sensor-val">Airy 1ea</span></div>
+    <div class="sensor-item"><div class="sensor-dot" style="background:#f07800"></div><span class="sensor-label">GNSS / IMU</span><span class="sensor-val">복합 측위</span></div>
+    <div class="sensor-item"><div class="sensor-dot" style="background:#aa40dd"></div><span class="sensor-label">LTE Router</span><span class="sensor-val">내장</span></div>
+    <div class="sensor-item"><div class="sensor-dot" style="background:#d63030"></div><span class="sensor-label">OTA 업데이트</span><span class="sensor-val">지원</span></div>
+  </div>
+
+  <!-- SPECS -->
+  <div class="sec-head">
+    <span class="sec-icon">📐</span>
+    <span class="sec-title">기본 사양</span>
+  </div>
+  <div class="spec-grid">
+    <div class="spec-card">
+      <div class="spec-emoji">⚖️</div>
+      <div class="spec-key">본체 무게</div>
+      <div class="spec-val">10<span class="spec-unit">kg</span></div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-emoji">🏋️</div>
+      <div class="spec-key">최대 하중 — 정지</div>
+      <div class="spec-val">90<span class="spec-unit">kg</span></div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-emoji">📦</div>
+      <div class="spec-key">최대 하중 — 이동</div>
+      <div class="spec-val">15<span class="spec-unit">kg</span></div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-emoji">💨</div>
+      <div class="spec-key">최대 속도</div>
+      <div class="spec-val">1.5<span class="spec-unit">m/s</span></div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-emoji">🔋</div>
+      <div class="spec-key">배터리 — 정지</div>
+      <div class="spec-val">3<span class="spec-unit">h</span></div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-emoji">🚶</div>
+      <div class="spec-key">배터리 — 이동</div>
+      <div class="spec-val">2<span class="spec-unit">h</span></div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-emoji">⏱️</div>
+      <div class="spec-key">운행 준비 시간</div>
+      <div class="spec-val">2–3<span class="spec-unit">min</span></div>
+    </div>
+    <div class="spec-card">
+      <div class="spec-emoji">📍</div>
+      <div class="spec-key">자율주행 조건</div>
+      <div class="spec-val" style="font-size:14px;">GPS<span class="spec-unit">필수</span></div>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <div class="sec-head">
+    <span class="sec-icon">✨</span>
+    <span class="sec-title">주요 기능</span>
+  </div>
+  <div class="feat-grid">
+    <div class="feat-card">
+      <div class="feat-emoji">🗺️</div>
+      <div class="feat-title">맵 기반 자율주행 순찰</div>
+      <div class="feat-desc">사전 매핑된 경로를 따라 지정 구역 반복 순찰. GPS·IMU·카메라·라이다 센서 융합으로 실시간 정밀 보정.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-emoji">🛑</div>
+      <div class="feat-title">장애물 회피 & AEB</div>
+      <div class="feat-desc">사람·차량·사물 자동 감지 후 경로 재탐색. 충돌 위험 시 즉각 긴급 정지. 절벽·계단 추락 방지.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-emoji">📡</div>
+      <div class="feat-title">실시간 관제 & OTA</div>
+      <div class="feat-desc">다중 카메라 영상 합성 후 LTE로 관제센터 전송. SW 원격 업데이트 및 이상 상황 자동 알림.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-emoji">🦺</div>
+      <div class="feat-title">안전 구역 자동 대응</div>
+      <div class="feat-desc">어린이·노인·장애인 구역 자동 저속 전환. 내리막 전복 방지 자동 감속. 주행 불가 구역 즉시 정지.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-emoji">🔌</div>
+      <div class="feat-title">이기종 로봇 호환</div>
+      <div class="feat-desc">NeuON 모듈 장착으로 Unitree·라이온로보틱스 등 다양한 사족보행 플랫폼에 자율주행 적용 가능.</div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-emoji">🔒</div>
+      <div class="feat-title">개인정보 보호</div>
+      <div class="feat-desc">카메라 영상 암호화 및 블러 처리 지원. 주행 데이터 자동 수집·업로드로 장애 분석 및 성능 개선.</div>
+    </div>
+  </div>
+
+  <!-- FAQ -->
+  <div class="sec-head">
+    <span class="sec-icon">💬</span>
+    <span class="sec-title">자주 묻는 질문</span>
+  </div>
+  <div class="faq-stack" id="faq">
+
+    <div class="faq-card">
+      <button class="faq-trigger" onclick="toggle(this)">
+        <span class="faq-emoji">🗺️</span>
+        <span class="faq-q">지정된 맵을 따라 자율주행(순찰)이 가능한가요?</span>
+        <span class="faq-arrow">▼</span>
+      </button>
+      <div class="faq-body">
+        <div class="tag-row"><span class="tag tag-ok">✅ 가능</span></div>
+        <p>기존 휠 기반 로봇(R1, R2)과 동일하게, 사전에 주행 경로를 매핑(Mapping)하여 지정된 구역을 자율주행으로 순찰하는 기능이 제공됩니다.</p>
+        <p>도입 환경(면적, 복잡도, 동선 변경 주기 등)을 공유해 주시면 최적의 운영 가이드를 안내드릴 수 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="faq-card">
+      <button class="faq-trigger" onclick="toggle(this)">
+        <span class="faq-emoji">🌐</span>
+        <span class="faq-q">실외 및 실내 주행이 모두 가능한가요?</span>
+        <span class="faq-arrow">▼</span>
+      </button>
+      <div class="faq-body">
+        <div class="tag-row">
+          <span class="tag tag-ok">✅ 실외 가능</span>
+          <span class="tag tag-cond">⚠️ 실내 조건부</span>
+        </div>
+        <p><strong>실외:</strong> 성수동 도심 환경에서 자율주행 테스트를 성공적으로 완료했습니다. 납품 시점에는 고도화된 센서가 탑재되어 추가 최적화가 진행됩니다.</p>
+        <p><strong>실내:</strong> 비전 위치 인식(Vision Localization) 기술을 적용하며, 도입 예정 환경에서 현장 테스트 및 소프트웨어 최적화 작업이 선행되어야 합니다.</p>
+      </div>
+    </div>
+
+    <div class="faq-card">
+      <button class="faq-trigger" onclick="toggle(this)">
+        <span class="faq-emoji">🔋</span>
+        <span class="faq-q">배터리 부족 시 충전 스테이션으로 자동 복귀·충전이 가능한가요?</span>
+        <span class="faq-arrow">▼</span>
+      </button>
+      <div class="faq-body">
+        <div class="tag-row">
+          <span class="tag tag-ok">✅ 자동 복귀 가능</span>
+          <span class="tag tag-no">❌ 자동 충전 불가</span>
+        </div>
+        <p>자동 복귀 기능은 구현 가능합니다. 다만, 현재 연동 중인 하드웨어에서 무선 자동 충전 스테이션을 지원하지 않아 자동 충전은 제공이 어렵습니다.</p>
+        <div class="callout">💡 복귀 후 사용자가 수동 충전하거나, 탈착식 배터리를 교체하는 방식으로 운영하시면 됩니다.</div>
+      </div>
+    </div>
+
+    <div class="faq-card">
+      <button class="faq-trigger" onclick="toggle(this)">
+        <span class="faq-emoji">🌐</span>
+        <span class="faq-q">원격지 모니터링 서버와 TCP 등 네트워크 소켓 통신이 가능한가요?</span>
+        <span class="faq-arrow">▼</span>
+      </button>
+      <div class="faq-body">
+        <div class="tag-row"><span class="tag tag-cond">⚠️ 조건부 가능</span></div>
+        <p>데이터 통신 연동은 원칙적으로 가능합니다. 연동 방식·프로토콜·요구 사양에 따라 가능 여부와 개발 공수가 달라지므로, 구체적인 요구사항을 공유해 주시면 정확히 안내드릴 수 있습니다.</p>
+      </div>
+    </div>
+
+    <div class="faq-card">
+      <button class="faq-trigger" onclick="toggle(this)">
+        <span class="faq-emoji">📹</span>
+        <span class="faq-q">LTE/Wi-Fi로 카메라 영상을 외부 서버(RTSP 등)로 전송할 수 있나요?</span>
+        <span class="faq-arrow">▼</span>
+      </button>
+      <div class="faq-body">
+        <div class="tag-row"><span class="tag tag-cond">⚠️ 커스터마이징 필요</span></div>
+        <p>뉴빌리티 관제 시스템으로의 LTE 영상 송출 로직은 기본 탑재되어 있습니다. 고객사 전용 서버로 전송하려면 별도 커스터마이징 개발이 필요합니다.</p>
+        <p>추가 카메라 사양 및 수신 서버 구성에 따라 하드웨어·소프트웨어 추가 개발(비용·일정)이 수반될 수 있으며, 현재 신규 기획 단계로 검토 중입니다.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <footer>
+    <div class="footer-l">🤖 <span>NeuTrek</span> — Neubility × Unitree</div>
+    <div class="footer-r">본 문서는 뉴빌리티 자율주행 솔루션 기준이며, A2 하드웨어 상세 스펙은 별도 첨부 파일을 참조하십시오.</div>
+  </footer>
+
+</div>
+
+<script>
+function toggle(btn) {
+  const card = btn.closest('.faq-card');
+  const body = card.querySelector('.faq-body');
+  const isOpen = card.classList.contains('open');
+  document.querySelectorAll('.faq-card.open').forEach(el => {
+    el.classList.remove('open');
+    el.querySelector('.faq-body').classList.remove('open');
+  });
+  if (!isOpen) {
+    card.classList.add('open');
+    body.classList.add('open');
+  }
+}
+</script>
+</body>
+</html>
